@@ -1,11 +1,11 @@
 {
-    "exportedAt":  "2026-12-30T06:52:07.145Z",
+    "exportedAt":  "2026-12-30T14:52:17.690Z",
     "mergeCount":  1,
     "rosterSize":  49,
     "snapshot":  {
                      "source":  "raiderio",
                      "schemaVersion":  4,
-                     "fetchedAt":  "2026-12-30T06:52:07.144Z",
+                     "fetchedAt":  "2026-12-30T14:52:17.690Z",
                      "roster":  [
                                     {
                                         "name":  "Aluminumfoil",
@@ -41,7 +41,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Alkendov",
@@ -77,7 +77,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Sadewolf",
@@ -113,7 +113,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  true,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Ediana",
@@ -149,7 +149,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Anorexorcist",
@@ -187,7 +187,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Giaus",
@@ -224,7 +224,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  true,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Pugne",
@@ -260,7 +260,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Iggyy",
@@ -296,7 +296,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Totemtartt",
@@ -333,7 +333,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  true,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Gabriel",
@@ -370,15 +370,15 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Churd",
                                         "realm":  "Eonar",
                                         "realmSlug":  "eonar",
                                         "class":  "priest",
-                                        "spec":  "Shadow",
-                                        "role":  "dps",
+                                        "spec":  "Discipline",
+                                        "role":  "healer",
                                         "faction":  "alliance",
                                         "rank":  "Member",
                                         "rankNumber":  2,
@@ -388,11 +388,11 @@
                                                            "healer":  2272.1,
                                                            "dps":  3438.5
                                                        },
-                                        "achievementPoints":  43300,
-                                        "ilvl":  335.8125,
+                                        "achievementPoints":  43310,
+                                        "ilvl":  335.375,
                                         "mythicPlusScore":  3438.5,
                                         "mythicPlusScoreColor":  "#9d3ced",
-                                        "realmClassRank":  5,
+                                        "realmClassRank":  162,
                                         "avatarUrl":  "https://render.worldofwarcraft.com/us/character/eonar/99/214416227-avatar.jpg?alt=/wow/static/images/2d/avatar/1-0.jpg",
                                         "lastRunAt":  1797393187000,
                                         "peakIlvl":  335.8125,
@@ -406,7 +406,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  true,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Samentoni",
@@ -442,7 +442,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Prohealin",
@@ -478,7 +478,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  true,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Phury",
@@ -516,7 +516,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  true,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Auroras",
@@ -552,7 +552,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Valestaire",
@@ -574,7 +574,7 @@
                                         "ilvl":  328.375,
                                         "mythicPlusScore":  2247,
                                         "mythicPlusScoreColor":  "#35f62e",
-                                        "realmClassRank":  116,
+                                        "realmClassRank":  117,
                                         "avatarUrl":  "https://render.worldofwarcraft.com/us/character/eonar/212/231371476-avatar.jpg?alt=/wow/static/images/2d/avatar/1-0.jpg",
                                         "lastRunAt":  1798508279000,
                                         "peakIlvl":  328.375,
@@ -586,7 +586,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Mitzis",
@@ -622,7 +622,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Valengarde",
@@ -658,7 +658,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Pandidin",
@@ -694,7 +694,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Aaronfreeze",
@@ -730,7 +730,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Bachaterah",
@@ -766,7 +766,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Moginndar",
@@ -802,7 +802,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Hunnybear",
@@ -838,7 +838,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Mantistabogn",
@@ -874,7 +874,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  true,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Canuxontop",
@@ -908,7 +908,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Beariie",
@@ -942,7 +942,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Thaeldrayne",
@@ -976,7 +976,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Meatsupreme",
@@ -1012,7 +1012,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Merlini",
@@ -1049,7 +1049,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Faroreswind",
@@ -1085,7 +1085,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Zerkerpete",
@@ -1121,7 +1121,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Galicia",
@@ -1157,7 +1157,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Screydk",
@@ -1191,7 +1191,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Kaerlyn",
@@ -1227,7 +1227,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Grimrieber",
@@ -1264,7 +1264,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  true,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Treespriest",
@@ -1301,7 +1301,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Dellý",
@@ -1336,7 +1336,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Anorxxorcist",
@@ -1374,7 +1374,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  true,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Elblaize",
@@ -1410,7 +1410,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Galie",
@@ -1446,7 +1446,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  true,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Trinitree",
@@ -1484,7 +1484,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Travisfannin",
@@ -1520,7 +1520,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Contrap",
@@ -1556,7 +1556,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Galiè",
@@ -1592,7 +1592,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Marxwomun",
@@ -1628,7 +1628,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Constantina",
@@ -1664,7 +1664,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Corpsgrinder",
@@ -1700,7 +1700,7 @@
                                         "raidsWithGuild":  true,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Lezal",
@@ -1736,7 +1736,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     },
                                     {
                                         "name":  "Aurorä",
@@ -1772,7 +1772,7 @@
                                         "raidsWithGuild":  false,
                                         "isGuildLeader":  false,
                                         "isOfficer":  false,
-                                        "lastSeenAt":  1798613527144
+                                        "lastSeenAt":  1798642337690
                                     }
                                 ],
                      "tiers":  [
@@ -2445,7 +2445,7 @@
                                             "rankings":  [
                                                              {
                                                                  "difficulty":  "Mythic",
-                                                                 "world":  4344,
+                                                                 "world":  4345,
                                                                  "region":  1247,
                                                                  "realm":  8
                                                              },
@@ -3460,7 +3460,7 @@
                                                  "rankings":  [
                                                                   {
                                                                       "difficulty":  "Mythic",
-                                                                      "world":  6848,
+                                                                      "world":  6849,
                                                                       "region":  2123,
                                                                       "realm":  17
                                                                   },
@@ -8893,35 +8893,6 @@
                                                                          }
                                                                      ],
                                                             "topScore":  343.2
-                                                        },
-                                                        {
-                                                            "runner":  {
-                                                                           "name":  "Churd",
-                                                                           "realmSlug":  "eonar",
-                                                                           "class":  "priest"
-                                                                       },
-                                                            "runs":  [
-                                                                         {
-                                                                             "dungeon":  "Murder Row",
-                                                                             "shortName":  "MR",
-                                                                             "level":  10,
-                                                                             "completedAt":  "2026-12-16T03:53:07.000Z",
-                                                                             "clearTimeMs":  1433649,
-                                                                             "parTimeMs":  2040999,
-                                                                             "upgrades":  2,
-                                                                             "score":  331.1,
-                                                                             "iconUrl":  "https://cdn.raiderio.net/images/wow/icons/large/inv_achievement_dungeon_murderrow.jpg",
-                                                                             "url":  "https://raiderio.com/mythic-plus-runs/season-mn-2/27509081-10-murder-row",
-                                                                             "runners":  [
-                                                                                             {
-                                                                                                 "name":  "Churd",
-                                                                                                 "realmSlug":  "eonar",
-                                                                                                 "class":  "priest"
-                                                                                             }
-                                                                                         ]
-                                                                         }
-                                                                     ],
-                                                            "topScore":  331.1
                                                         }
                                                     ],
                      "resilient":  [
@@ -9699,7 +9670,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1788490567000
                                               },
@@ -9741,7 +9712,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1794250915000
                                               },
@@ -9783,7 +9754,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  true,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026707000
                                               },
@@ -9825,7 +9796,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026707000
                                               },
@@ -9869,7 +9840,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1794414977000
                                               },
@@ -9918,7 +9889,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  true,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792383210000
                                               },
@@ -9960,7 +9931,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026707000
                                               },
@@ -10002,7 +9973,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1794948596000
                                               },
@@ -10045,7 +10016,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  true,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1790380908000
                                               },
@@ -10094,7 +10065,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1789399981000
                                               },
@@ -10107,8 +10078,8 @@
                                "realm":  "Eonar",
                                "realmSlug":  "eonar",
                                "class":  "priest",
-                               "spec":  "Shadow",
-                               "role":  "dps",
+                               "spec":  "Discipline",
+                               "role":  "healer",
                                "faction":  "alliance",
                                "rank":  "Member",
                                "rankNumber":  2,
@@ -10118,11 +10089,11 @@
                                                   "healer":  2272.1,
                                                   "dps":  3438.5
                                               },
-                               "achievementPoints":  43300,
-                               "ilvl":  335.8125,
+                               "achievementPoints":  43310,
+                               "ilvl":  335.375,
                                "mythicPlusScore":  3438.5,
                                "mythicPlusScoreColor":  "#9d3ced",
-                               "realmClassRank":  5,
+                               "realmClassRank":  162,
                                "avatarUrl":  "https://render.worldofwarcraft.com/us/character/eonar/99/214416227-avatar.jpg?alt=/wow/static/images/2d/avatar/1-0.jpg",
                                "lastRunAt":  1797393187000,
                                "peakIlvl":  335.8125,
@@ -10136,7 +10107,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  true,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1791061084000
                                               },
@@ -10178,7 +10149,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1790986770000
                                               },
@@ -10220,7 +10191,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  true,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026707000
                                               },
@@ -10264,7 +10235,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  true,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026707000
                                               },
@@ -10306,7 +10277,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026660000
                                               },
@@ -10334,7 +10305,7 @@
                                "ilvl":  328.375,
                                "mythicPlusScore":  2247,
                                "mythicPlusScoreColor":  "#35f62e",
-                               "realmClassRank":  116,
+                               "realmClassRank":  117,
                                "avatarUrl":  "https://render.worldofwarcraft.com/us/character/eonar/212/231371476-avatar.jpg?alt=/wow/static/images/2d/avatar/1-0.jpg",
                                "lastRunAt":  1798508279000,
                                "peakIlvl":  328.375,
@@ -10346,7 +10317,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026660000
                                               },
@@ -10388,7 +10359,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026707000
                                               },
@@ -10430,7 +10401,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026707000
                                               },
@@ -10472,7 +10443,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792633346000
                                               },
@@ -10514,7 +10485,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1790305785000
                                               },
@@ -10556,7 +10527,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
 
                                               },
@@ -10598,7 +10569,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1791402898000
                                               },
@@ -10640,7 +10611,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
 
                                               },
@@ -10682,7 +10653,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  true,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026707000
                                               },
@@ -10722,7 +10693,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
 
                                               },
@@ -10762,7 +10733,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
 
                                               },
@@ -10802,7 +10773,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026660000
                                               },
@@ -10827,7 +10798,7 @@
                                                   "dps":  3001
                                               },
                                "achievementPoints":  44490,
-                               "ilvl":  304.1875,
+                               "ilvl":  335.8125,
                                "mythicPlusScore":  3001,
                                "mythicPlusScoreColor":  "#2b78d5",
                                "realmClassRank":  102,
@@ -10844,7 +10815,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026707000
                                               },
@@ -10887,7 +10858,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026707000
                                               },
@@ -10929,7 +10900,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
 
                                               },
@@ -10971,7 +10942,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
 
                                               },
@@ -11013,7 +10984,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1791402840000
                                               },
@@ -11053,7 +11024,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
 
                                               },
@@ -11095,7 +11066,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1791402840000
                                               },
@@ -11138,7 +11109,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  true,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1790223992000
                                               },
@@ -11181,7 +11152,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1790380860000
                                               },
@@ -11196,7 +11167,7 @@
                                                 ]
                            },
                            {
-                               "name":  "Dell├╜",
+                               "name":  "Dellý",
                                "realm":  "Eonar",
                                "realmSlug":  "eonar",
                                "class":  "hunter",
@@ -11205,7 +11176,7 @@
                                "faction":  "alliance",
                                "rank":  "Member",
                                "rankNumber":  5,
-                               "profileUrl":  "https://raiderio.com/characters/us/eonar/Dell├╜",
+                               "profileUrl":  "https://raiderio.com/characters/us/eonar/Dellý",
                                "roleScores":  {
                                                   "tank":  0,
                                                   "healer":  0,
@@ -11228,7 +11199,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
 
                                               },
@@ -11272,7 +11243,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  true,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1791135536000
                                               },
@@ -11320,7 +11291,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
 
                                               },
@@ -11362,7 +11333,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  true,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1790986770000
                                               },
@@ -11406,7 +11377,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1790380860000
                                               },
@@ -11454,7 +11425,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026707000
                                               },
@@ -11496,7 +11467,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792026707000
                                               },
@@ -11505,7 +11476,7 @@
                                                 ]
                            },
                            {
-                               "name":  "Gali├¿",
+                               "name":  "Galiè",
                                "realm":  "Skullcrusher",
                                "realmSlug":  "skullcrusher",
                                "class":  "hunter",
@@ -11514,7 +11485,7 @@
                                "faction":  "alliance",
                                "rank":  "Member",
                                "rankNumber":  3,
-                               "profileUrl":  "https://raiderio.com/characters/us/skullcrusher/Gali├¿",
+                               "profileUrl":  "https://raiderio.com/characters/us/skullcrusher/Galiè",
                                "roleScores":  {
                                                   "tank":  0,
                                                   "healer":  0,
@@ -11538,7 +11509,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1793151248000
                                               },
@@ -11580,7 +11551,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1793151248000
                                               },
@@ -11622,7 +11593,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1789800917000
                                               },
@@ -11664,7 +11635,7 @@
                                "raidsWithGuild":  true,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1791565968000
                                               },
@@ -11706,7 +11677,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792033631000
                                               },
@@ -11715,7 +11686,7 @@
                                                 ]
                            },
                            {
-                               "name":  "Auror├ñ",
+                               "name":  "Aurorä",
                                "realm":  "Skullcrusher",
                                "realmSlug":  "skullcrusher",
                                "class":  "paladin",
@@ -11724,7 +11695,7 @@
                                "faction":  "horde",
                                "rank":  "Member",
                                "rankNumber":  3,
-                               "profileUrl":  "https://raiderio.com/characters/us/skullcrusher/Auror├ñ",
+                               "profileUrl":  "https://raiderio.com/characters/us/skullcrusher/Aurorä",
                                "roleScores":  {
                                                   "tank":  1350.1,
                                                   "healer":  0,
@@ -11748,7 +11719,7 @@
                                "raidsWithGuild":  false,
                                "isGuildLeader":  false,
                                "isOfficer":  false,
-                               "lastSeenAt":  1798598526046,
+                               "lastSeenAt":  1798642342759,
                                "tierBadges":  {
                                                   "aotc":  1792545521000
                                               },
@@ -11883,7 +11854,7 @@
                                    "name":  "Midnight Season 2: Resilient Keystone 14",
                                    "timestamp":  1798312887000,
                                    "character":  {
-                                                     "name":  "Gali├¿",
+                                                     "name":  "Galiè",
                                                      "realmSlug":  "skullcrusher",
                                                      "class":  "hunter"
                                                  }
@@ -11895,6 +11866,26 @@
                                    "character":  {
                                                      "name":  "Elblaize",
                                                      "realmSlug":  "skullcrusher",
+                                                     "class":  "priest"
+                                                 }
+                               },
+                               {
+                                   "id":  64207,
+                                   "name":  "Master of the Turbulent Timeways VI",
+                                   "timestamp":  1798255500000,
+                                   "character":  {
+                                                     "name":  "Churd",
+                                                     "realmSlug":  "eonar",
+                                                     "class":  "priest"
+                                                 }
+                               },
+                               {
+                                   "id":  64175,
+                                   "name":  "Let\u0027s Put A Bow On It",
+                                   "timestamp":  1798249440000,
+                                   "character":  {
+                                                     "name":  "Churd",
+                                                     "realmSlug":  "eonar",
                                                      "class":  "priest"
                                                  }
                                },
@@ -11913,9 +11904,29 @@
                                    "name":  "Bow Go",
                                    "timestamp":  1798249140000,
                                    "character":  {
+                                                     "name":  "Totemtartt",
+                                                     "realmSlug":  "skullcrusher",
+                                                     "class":  "shaman"
+                                                 }
+                               },
+                               {
+                                   "id":  64174,
+                                   "name":  "Bow Go",
+                                   "timestamp":  1798249140000,
+                                   "character":  {
                                                      "name":  "Trinitree",
                                                      "realmSlug":  "skullcrusher",
                                                      "class":  "paladin"
+                                                 }
+                               },
+                               {
+                                   "id":  64174,
+                                   "name":  "Bow Go",
+                                   "timestamp":  1798248540000,
+                                   "character":  {
+                                                     "name":  "Churd",
+                                                     "realmSlug":  "eonar",
+                                                     "class":  "priest"
                                                  }
                                },
                                {
@@ -12149,6 +12160,16 @@
                                                  }
                                },
                                {
+                                   "id":  63806,
+                                   "name":  "The Witch\u0027s Final Confrontation",
+                                   "timestamp":  1797834960000,
+                                   "character":  {
+                                                     "name":  "Churd",
+                                                     "realmSlug":  "eonar",
+                                                     "class":  "priest"
+                                                 }
+                               },
+                               {
                                    "id":  63737,
                                    "name":  "The Witch of the Woods",
                                    "timestamp":  1797834420000,
@@ -12207,57 +12228,7 @@
                                                      "realmSlug":  "eonar",
                                                      "class":  "priest"
                                                  }
-                               },
-                               {
-                                   "id":  63822,
-                                   "name":  "The Witch and the Scribe",
-                                   "timestamp":  1797822240000,
-                                   "character":  {
-                                                     "name":  "Churd",
-                                                     "realmSlug":  "eonar",
-                                                     "class":  "priest"
-                                                 }
-                               },
-                               {
-                                   "id":  63778,
-                                   "name":  "Heroic: The Final Confrontation",
-                                   "timestamp":  1797821940000,
-                                   "character":  {
-                                                     "name":  "Churd",
-                                                     "realmSlug":  "eonar",
-                                                     "class":  "priest"
-                                                 }
-                               },
-                               {
-                                   "id":  63800,
-                                   "name":  "Heroic: The Complete Tale",
-                                   "timestamp":  1797821940000,
-                                   "character":  {
-                                                     "name":  "Churd",
-                                                     "realmSlug":  "eonar",
-                                                     "class":  "priest"
-                                                 }
-                               },
-                               {
-                                   "id":  64429,
-                                   "name":  "Heroic: The Final Confrontation\u0027s Conclusion",
-                                   "timestamp":  1797821940000,
-                                   "character":  {
-                                                     "name":  "Churd",
-                                                     "realmSlug":  "eonar",
-                                                     "class":  "priest"
-                                                 }
-                               },
-                               {
-                                   "id":  63818,
-                                   "name":  "Traveler\u0027s Fortune",
-                                   "timestamp":  1797821940000,
-                                   "character":  {
-                                                     "name":  "Churd",
-                                                     "realmSlug":  "eonar",
-                                                     "class":  "priest"
-                                                 }
                                }
                            ],
-    "enrichmentsExportedAt":  "2026-12-30T02:42:06.351Z"
+    "enrichmentsExportedAt":  "2026-12-30T14:52:23.366Z"
 }
