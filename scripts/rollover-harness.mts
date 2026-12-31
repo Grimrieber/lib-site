@@ -40,6 +40,13 @@ import {
 } from "../lib/season-titles.js";
 import { preferredRole } from "../lib/specs.js";
 import {
+  accountSignature,
+  creditAchievements,
+  sameAccount,
+  type CreditEntry,
+} from "../lib/achievement-credit.js";
+import { isAchCacheFresh } from "../lib/enrichment-cache.js";
+import {
   buildRivalryPost,
   compareRivals,
   rivalryExclusiveLines,
@@ -1020,4 +1027,101 @@ test("same name on two realms is not conflated", () => {
     5,
   );
   assert.equal(top[0].runner.realmSlug, "eonar", "the higher-scoring realm wins");
+});
+
+// ---------------------------------------------------------------------------
+// Achievement credit: real timestamps from 2026-12-28, one player's hunter,
+// druid and paladin. The feed credited the two alts and not the hunter.
+// ---------------------------------------------------------------------------
+
+const at = (iso: string) => Date.parse(iso);
+/** Minute-floored history, i.e. what an account's alts have in common. */
+const accountHistory = (seed: number, n = 300) =>
+  Array.from({ length: n }, (_, i) => ({
+    id: i,
+    timestamp: (20_000_000 + seed * 100_000 + i) * 60_000,
+  }));
+const creditEntry = (
+  name: string,
+  score: number,
+  account: number,
+  recent: [number, string][],
+  scrolledOff: [number, string][] = [],
+): CreditEntry => ({
+  character: {
+    name,
+    realmSlug: "skullcrusher",
+    class: "hunter",
+    mythicPlusScore: score,
+  },
+  recentEarned: recent.map(([id, t]) => ({
+    id,
+    name: `ach ${id}`,
+    timestamp: at(t),
+  })),
+  earnedInWindow: [...recent, ...scrolledOff].map(([id, t]) => ({
+    id,
+    timestamp: at(t),
+  })),
+  signature: accountSignature(accountHistory(account)),
+});
+const credited = (entries: CreditEntry[]) =>
+  creditAchievements(entries, 0).map((a) => `${a.id} ${a.character.name}`);
+const RES16_COPY: [number, string] = [62421, "2026-12-28T02:14:00Z"];
+const RES16_REAL: [number, string] = [62421, "2026-12-28T02:14:08Z"];
+const MYTH: [number, string] = [63690, "2026-12-28T02:14:00Z"];
+
+test("account-wide copies collapse onto the character that earned them", () => {
+  // Alt scores are higher on purpose: the exact second must win, not score.
+  const got = credited([
+    creditEntry("Druid", 9000, 1, [MYTH, RES16_COPY]),
+    creditEntry("Paladin", 9000, 1, [MYTH, RES16_COPY]),
+    creditEntry("Hunter", 3617, 1, [RES16_REAL, MYTH]),
+  ]);
+  assert.deepEqual(got.sort(), ["62421 Hunter", "63690 Hunter"]);
+});
+
+test("the earner keeps credit after it scrolls out of their latest 10", () => {
+  assert.deepEqual(
+    credited([
+      creditEntry("Druid", 9000, 1, [RES16_COPY]),
+      creditEntry("Hunter", 3617, 1, [], [RES16_REAL]),
+    ]),
+    ["62421 Hunter"],
+  );
+});
+
+test("two players in the same key both keep their credit", () => {
+  assert.deepEqual(
+    credited([
+      creditEntry("Hunter", 3617, 1, [RES16_REAL]),
+      creditEntry("Druid", 3122, 1, [RES16_COPY]),
+      creditEntry("Tank", 3700, 2, [RES16_REAL]),
+    ]).sort(),
+    ["62421 Hunter", "62421 Tank"],
+  );
+});
+
+test("account signatures link partial overlap, not strangers", () => {
+  const all = accountHistory(1);
+  const alt = [...all.slice(0, 200), ...accountHistory(3, 100)];
+  assert.ok(sameAccount(accountSignature(all), accountSignature(alt)));
+  assert.ok(
+    !sameAccount(accountSignature(all), accountSignature(accountHistory(2))),
+  );
+  assert.ok(!sameAccount([], []), "no history is not evidence of a match");
+});
+
+test("achievement cache re-reads on a new login even when points are flat", () => {
+  const H = 3600_000;
+  const hit = { stamp: "1000:21890", cachedAt: 1000 + 7 * H };
+  assert.ok(isAchCacheFresh(hit, { stamp: "1000:21890", lastLogin: 1000 }));
+  assert.ok(!isAchCacheFresh(hit, { stamp: "2000:21890", lastLogin: 2000 }));
+  assert.ok(
+    !isAchCacheFresh(
+      { ...hit, cachedAt: 1000 + H },
+      { stamp: "1000:21890", lastLogin: 1000 },
+    ),
+    "read too soon after login to trust",
+  );
 });

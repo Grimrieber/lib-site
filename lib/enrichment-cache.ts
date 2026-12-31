@@ -10,7 +10,7 @@
  *
  *   2. getRosterEnrichmentsLive — the ~2.67 MB BNet achievements blob per char
  *      (twice daily, ~64 chars) → tier badges, season titles, recent-cheevo
- *      feed. Gate signal: `achievement_points` from the same guild response.
+ *      feed. Gate signal: the character's BNet profile stamp (last login).
  *      Unchanged points ⇒ no new achievement ⇒ all derived data identical.
  *
  * Both caches share one generic, chunked, concurrent, FAIL-SAFE core: if Upstash
@@ -134,22 +134,37 @@ export function saveEnrichmentCache<T>(
 }
 
 // ----------------------------------------------------------------------------
-// (2) achievements/tier-data cache — keyed by achievement_points.
+// (2) achievements/tier-data cache — keyed by the BNet profile stamp.
 // ----------------------------------------------------------------------------
 
-export type CachedTier<T> = {
-  /** RIO `character.achievement_points` when this was cached.
-   *
-   *  NOT a complete freshness signal, despite how it reads. Plenty of
-   *  achievements are worth ZERO points — every Mythic+ season accolade is,
-   *  including "Umbral Champion: Midnight Season 1" (id 63104, 0 points) —
-   *  and earning one moves nothing here, so the pre-achievement entry keeps
-   *  serving indefinitely. Good enough for tier badges and the recent feed
-   *  (AOTC/CE and the achievements people care about seeing carry points);
-   *  NOT good enough for season accolades, which is why the roster star is
-   *  sourced from `snapshot.seasonTitles` instead of from here. Don't add
-   *  anything 0-point-reachable to this cache's derived data. */
-  points: number;
+/**
+ * Freshness for both achievement caches: the BNet profile stamp (last login +
+ * points, see getCharacterProfileStamp). These gated on achievement points
+ * alone until 2026-12-30, which froze a hunter's feed at Resilient 14 after he
+ * earned 15, 16 and Keystone Myth: all worth ZERO points.
+ */
+export type AchCacheStamp = {
+  stamp: string;
+  /** Epoch ms of the read. */
+  cachedAt: number;
+};
+
+/** The profile and achievements documents are not published atomically, so a
+ *  read taken right after a login may pair the new stamp with the old list.
+ *  Such an entry is not trusted; it gets re-read once things have settled. */
+const PROFILE_SETTLE_MS = 6 * 3600 * 1000;
+
+export function isAchCacheFresh(
+  hit: AchCacheStamp,
+  profile: { stamp: string; lastLogin: number },
+): boolean {
+  return (
+    hit.stamp === profile.stamp &&
+    hit.cachedAt >= profile.lastLogin + PROFILE_SETTLE_MS
+  );
+}
+
+export type CachedTier<T> = AchCacheStamp & {
   /** Opaque tier data (a CharacterTierData, from battlenet.ts). */
   tier: T;
 };
@@ -174,7 +189,10 @@ export function tierCacheKey(realmSlug: string, name: string): string {
   // entries themselves are wrong, so flush them once rather than leave known-
   // bad data serving the feed until some unrelated achievement happens to
   // bump someone's points.
-  return `lib:tier:v4:${realmSlug}:${name.toLowerCase()}`;
+  //
+  // v5: gate moved from points to the BNet profile stamp, and the shape gained
+  // earnedInWindow + accountSignature.
+  return `lib:tier:v5:${realmSlug}:${name.toLowerCase()}`;
 }
 
 export function loadTierCache<T>(
@@ -183,7 +201,7 @@ export function loadTierCache<T>(
   return loadKeyed<CachedTier<T>>(
     keys,
     (v): v is CachedTier<T> =>
-      !!v && typeof v === "object" && typeof (v as CachedTier<T>).points === "number",
+      !!v && typeof v === "object" && typeof (v as CachedTier<T>).stamp === "string",
   );
 }
 
@@ -194,26 +212,23 @@ export function saveTierCache<T>(
 }
 
 // ----------------------------------------------------------------------------
-// (3) character-page achievements-SUMMARY cache — keyed by achievement_points.
+// (3) character-page achievements-SUMMARY cache — keyed by the profile stamp.
 // ----------------------------------------------------------------------------
 //
 // The character page's Achievements tab needs the BNet ~2.67MB achievements
 // blob shaped into a small summary (totals + recent + top categories). That
 // blob exceeds Next's 2MB fetch-cache limit, so it re-fetches + re-parses on
-// every ISR regeneration. Same gate as the tier cache: `achievement_points`
-// — unchanged ⇒ no new achievement ⇒ the summary can't have changed ⇒ serve
-// the cached object instead of re-parsing 2.67MB. Separate key from the tier
+// every ISR regeneration. Same gate as the tier cache (isAchCacheFresh):
+// profile unmoved ⇒ no new achievement ⇒ serve the cached object. Separate key from the tier
 // cache so the snapshot-enrichments path is untouched.
 
-export type CachedAchSummary<T> = {
-  /** RIO `character.achievement_points` when this was cached. */
-  points: number;
+export type CachedAchSummary<T> = AchCacheStamp & {
   /** Opaque achievements summary (an AchievementSummary, from battlenet.ts). */
   summary: T;
 };
 
 export function achSummaryCacheKey(realmSlug: string, name: string): string {
-  return `lib:achsum:v1:${realmSlug}:${name.toLowerCase()}`;
+  return `lib:achsum:v2:${realmSlug}:${name.toLowerCase()}`;
 }
 
 export function loadAchSummaryCache<T>(
@@ -224,7 +239,7 @@ export function loadAchSummaryCache<T>(
     (v): v is CachedAchSummary<T> =>
       !!v &&
       typeof v === "object" &&
-      typeof (v as CachedAchSummary<T>).points === "number",
+      typeof (v as CachedAchSummary<T>).stamp === "string",
   );
 }
 

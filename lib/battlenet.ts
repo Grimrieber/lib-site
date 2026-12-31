@@ -1,3 +1,4 @@
+import { accountSignature } from "./achievement-credit";
 import type {
   AchievementSummary,
   CharacterStats,
@@ -439,10 +440,41 @@ type RawAchievements = {
     points: number;
   }[];
   achievements?: {
-    achievement?: { name?: string };
+    id?: number;
+    achievement?: { id?: number; name?: string };
     completed_timestamp?: number;
   }[];
 };
+
+/** How far back the home-page achievement feed reaches. */
+export const RECENT_ACHIEVEMENT_WINDOW_MS = 90 * 24 * 3600 * 1000;
+
+/**
+ * Cheap "has this character's profile moved" stamp, from the small profile
+ * document. BNet republishes a character when they log out, so a new
+ * achievement always arrives with a new last_login_timestamp - including the
+ * zero-point ones (every Resilient Keystone, Keystone Myth, season accolades)
+ * that achievement points cannot see.
+ *
+ * `live` bypasses Next's fetch cache. Leave it off on ISR routes, where a
+ * no-store fetch would force the route dynamic.
+ */
+export async function getCharacterProfileStamp(
+  realmSlug: string,
+  characterName: string,
+  live = false,
+): Promise<{ stamp: string; lastLogin: number } | null> {
+  const data = (await bnetFetch(
+    `/profile/wow/character/${realmSlug}/${characterName.toLowerCase()}`,
+    { skipNextCache: live },
+  )) as {
+    last_login_timestamp?: number;
+    achievement_points?: number;
+  } | null;
+  const lastLogin = data?.last_login_timestamp;
+  if (!lastLogin) return null;
+  return { stamp: `${lastLogin}:${data?.achievement_points ?? 0}`, lastLogin };
+}
 
 type CombinedAchievements = {
   summary: AchievementSummary;
@@ -467,14 +499,17 @@ async function getCombinedAchievements(
   realmSlug: string,
   characterName: string,
   finalBoss: string,
+  /** Profile stamp the caller will cache this under. Part of both cache keys
+   *  below, so an older copy can never be saved against a newer stamp. */
+  stamp = "",
 ): Promise<CombinedAchievements | null> {
   const lc = characterName.toLowerCase();
   return memo(
-    `ach-combined:${realmSlug}:${lc}:${finalBoss}`,
+    `ach-combined:${realmSlug}:${lc}:${finalBoss}:${stamp}`,
     3600 * 1000,
     async () => {
       const data = (await bnetFetch(
-        `/profile/wow/character/${realmSlug}/${lc}/achievements`,
+        `/profile/wow/character/${realmSlug}/${lc}/achievements${stamp ? `?v=${encodeURIComponent(stamp)}` : ""}`,
       )) as RawAchievements | null;
       if (!data) return null;
 
@@ -507,10 +542,13 @@ async function getCombinedAchievements(
         t.tier === "champion" ? 0 : 1;
       const recencyCutoff =
         Date.now() - TIER_BADGE_RECENCY_DAYS * 24 * 60 * 60 * 1000;
+      const earned: { id: number; timestamp: number }[] = [];
       for (const entry of data.achievements ?? []) {
         const name = entry.achievement?.name ?? "";
         const ts = entry.completed_timestamp;
         if (!ts) continue;
+        const id = entry.achievement?.id ?? entry.id;
+        if (id != null) earned.push({ id, timestamp: ts });
         const parsedTitle = parseSeasonTitle(name, ts);
         if (parsedTitle) {
           const prior = titlesBySeason.get(parsedTitle.season);
@@ -548,9 +586,16 @@ async function getCombinedAchievements(
         (a, b) => b.earnedAt - a.earnedAt,
       );
 
+      const windowStart = Date.now() - RECENT_ACHIEVEMENT_WINDOW_MS;
       return {
         summary,
-        tierData: { tierBadges, recentEarned, seasonTitles },
+        tierData: {
+          tierBadges,
+          recentEarned,
+          earnedInWindow: earned.filter((e) => e.timestamp >= windowStart),
+          accountSignature: accountSignature(earned),
+          seasonTitles,
+        },
       };
     },
   );
@@ -559,6 +604,7 @@ async function getCombinedAchievements(
 export async function getCharacterAchievements(
   realmSlug: string,
   characterName: string,
+  stamp?: string,
 ): Promise<AchievementSummary | null> {
   // Shares the single /achievements fetch+parse with getCharacterTierData via
   // the combined memo (same finalBoss key as the detail page uses).
@@ -566,6 +612,7 @@ export async function getCharacterAchievements(
     realmSlug,
     characterName,
     CURRENT_TIER_FINAL_BOSS,
+    stamp,
   );
   return combined?.summary ?? null;
 }
@@ -692,6 +739,10 @@ export type CharacterTierData = {
    *  latest ~10), newest first. Feeds the home-page guild activity list, which
    *  tags the standout ones (raid kills, Keystone tiers, Glory metas). */
   recentEarned: { id: number; name: string; timestamp: number }[];
+  /** Everything earned inside the feed window, uncapped, and the account
+   *  fingerprint. Both exist to credit the right alt (lib/achievement-credit). */
+  earnedInWindow: { id: number; timestamp: number }[];
+  accountSignature: number[];
   /** Every Mythic+ end-of-season accolade this character has earned across
    *  their career, newest first — the player's "star collection". Each is
    *  either a top-0.1% Hero title or a top-1% Champion achievement (see
@@ -771,11 +822,13 @@ export async function getCharacterTierData(
   realmSlug: string,
   characterName: string,
   finalBoss: string,
+  stamp?: string,
 ): Promise<CharacterTierData | null> {
   const combined = await getCombinedAchievements(
     realmSlug,
     characterName,
     finalBoss,
+    stamp,
   );
   return combined?.tierData ?? null;
 }

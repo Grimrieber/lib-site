@@ -85,11 +85,16 @@ import {
   saveCrawlStamps,
   saveEnrichmentCache,
   saveTierCache,
+  isAchCacheFresh,
   tierCacheKey,
   type CachedEnrichment,
+  type CachedTier,
 } from "./enrichment-cache";
+import { creditAchievements } from "./achievement-credit";
 import {
+  RECENT_ACHIEVEMENT_WINDOW_MS,
   getCharacterAchievements,
+  getCharacterProfileStamp,
   getCharacterAvatar,
   getCharacterCollections,
   getCharacterEquipment,
@@ -230,17 +235,16 @@ export async function getRosterEnrichmentsLive(): Promise<RosterEnrichments> {
   enrichmentsInFlight = (async () => {
     try {
       const snapshot = await getGuildSnapshotLive();
-      // Incremental: the achievements blob (~2.67 MB/char) only changes when a
-      // character earns an achievement, which always bumps `achievementPoints`.
-      // So reuse the cached tier data for any char whose points are unchanged,
-      // skipping the BNet fetch + parse. Same fail-safe cache as enrichRoster.
+      // Incremental: the achievements blob (~2.67 MB/char) is only re-read when
+      // the character's BNet profile has moved since we cached it. The gate used
+      // to be achievement points, which zero-point achievements never move.
       const tierKeys = snapshot.roster.map((c) =>
         tierCacheKey(c.realmSlug, c.name),
       );
       const tierCache = await loadTierCache<CharacterTierData>(tierKeys);
       const tierToCache: {
         key: string;
-        value: { points: number; tier: CharacterTierData };
+        value: CachedTier<CharacterTierData>;
       }[] = [];
       // Per-character try/catch so one BNet hiccup (rate limit, malformed
       // response on a transferred character, etc.) doesn't reject the
@@ -250,21 +254,37 @@ export async function getRosterEnrichmentsLive(): Promise<RosterEnrichments> {
         ENRICHMENT_CONCURRENCY,
         async (c) => {
           const key = tierCacheKey(c.realmSlug, c.name);
-          const points = c.achievementPoints;
-          const hit = points != null ? tierCache.get(key) : undefined;
-          if (hit && hit.points === points) return hit.tier;
+          const hit = tierCache.get(key);
           try {
+            const profile = await getCharacterProfileStamp(
+              c.realmSlug,
+              c.name,
+              true,
+            );
+            // No stamp means BNet didn't answer, not that nothing changed:
+            // serve what we have, and let the next run check again.
+            if (hit && (!profile || isAchCacheFresh(hit, profile))) {
+              return hit.tier;
+            }
             const fresh = await getCharacterTierData(
               c.realmSlug,
               c.name,
               currentTierFinalBoss(),
+              profile?.stamp,
             );
-            // Cache only complete results with a points stamp to validate
-            // against — never freeze a transient BNet failure (null).
-            if (fresh && points != null) {
-              tierToCache.push({ key, value: { points, tier: fresh } });
+            // Cache only complete results with a stamp to validate against -
+            // never freeze a transient BNet failure (null).
+            if (fresh && profile) {
+              tierToCache.push({
+                key,
+                value: {
+                  stamp: profile.stamp,
+                  cachedAt: Date.now(),
+                  tier: fresh,
+                },
+              });
             }
-            return fresh;
+            return fresh ?? hit?.tier ?? null;
           } catch (err) {
             console.error(
               "[enrichments] tier-data failed for",
@@ -289,56 +309,23 @@ export async function getRosterEnrichmentsLive(): Promise<RosterEnrichments> {
         ),
       }));
 
-      // BNet's recent_events is unbounded in time — could include a
-      // 2-year-old AOTC. Filter to the last 90 days so the feed shows
-      // genuinely recent wins.
-      const recentCutoff = Date.now() - 90 * 24 * 3600 * 1000;
-      // Account-wide achievements (delve/Glory metas, exploration, etc.) appear
-      // IDENTICALLY on every alt of a player's account — same achievement id at
-      // the same timestamp — so a member with multiple guild alts double-posts
-      // the same win (e.g. the Churd/Churdicus warband both posting "Glory of
-      // the Midnight Delver"). Dedupe to one entry per account. claimedOwner
-      // would be the ideal account key but only resolves for *claimed* RIO
-      // characters; unclaimed alts have none. BNet total achievement points ARE
-      // account-wide — every alt reports the same total — so (realm + points)
-      // is a reliable account fingerprint even when unclaimed. Raid-mates who
-      // earned the same boss achievement at the same second have DIFFERENT point
-      // totals, so they stay separate. Keep the highest-M+-score alt (the main).
-      const dedup = new Map<string, { ach: GuildAchievement; score: number }>();
-      // Chars with no points stamp can't be fingerprinted — keep them as-is
-      // rather than risk collapsing unrelated members under a shared null key.
-      const unkeyed: GuildAchievement[] = [];
-      for (let i = 0; i < snapshot.roster.length; i++) {
-        const td = tierData[i];
-        if (!td) continue;
-        const c = snapshot.roster[i];
-        const runner: GuildRunner = {
-          name: c.name,
-          realmSlug: c.realmSlug,
-          class: c.class,
-        };
-        const score = c.mythicPlusScore ?? 0;
-        const acctKey =
-          c.achievementPoints != null
-            ? `${c.realmSlug.toLowerCase()}:${c.achievementPoints}`
-            : null;
-        for (const a of td.recentEarned ?? []) {
-          if (a.timestamp < recentCutoff) continue;
-          const ach: GuildAchievement = { ...a, character: runner };
-          if (!acctKey) {
-            unkeyed.push(ach);
-            continue;
-          }
-          const key = `${acctKey}:${a.id}:${a.timestamp}`;
-          const prev = dedup.get(key);
-          if (!prev || score > prev.score) dedup.set(key, { ach, score });
-        }
-      }
-      const achievements: GuildAchievement[] = [
-        ...unkeyed,
-        ...[...dedup.values()].map((v) => v.ach),
-      ];
-      achievements.sort((a, b) => b.timestamp - a.timestamp);
+      // One entry per player per achievement, on the character that earned it.
+      const achievements = creditAchievements(
+        snapshot.roster.flatMap((c, i) => {
+          const td = tierData[i];
+          return td
+            ? [
+                {
+                  character: c,
+                  recentEarned: td.recentEarned,
+                  earnedInWindow: td.earnedInWindow,
+                  signature: td.accountSignature,
+                },
+              ]
+            : [];
+        }),
+        Date.now() - RECENT_ACHIEVEMENT_WINDOW_MS,
+      );
 
       const value: RosterEnrichments = {
         enrichedRoster,
@@ -3824,11 +3811,11 @@ export async function getCharacterBadges(
 }
 
 /**
- * Achievements-tab summary, incremental on `achievement_points`. Backs the lazy
- * `/api/achievements` route the Achievements tab fetches when opened. The
+ * Achievements-tab summary, incremental on the BNet profile stamp. Backs the
+ * lazy `/api/achievements` route the Achievements tab fetches when opened. The
  * ~2.67MB BNet blob is only re-fetched + re-parsed when the character's
- * achievement points changed since last cache; otherwise this returns the
- * cached summary from Upstash (a cheap Redis read). Fails safe to a live fetch
+ * profile moved since last cache; otherwise this returns the cached summary
+ * from Upstash (a cheap Redis read). Fails safe to a live fetch
  * if Upstash is unconfigured/down — same behaviour as before this cache existed.
  */
 export async function getCharacterAchievementsCached(
@@ -3837,38 +3824,27 @@ export async function getCharacterAchievementsCached(
 ): Promise<AchievementSummary | null> {
   const realmKey = realmSlug.toLowerCase();
   const nameKey = name.toLowerCase();
-  const { snapshot: activeSnap, enrichments: activeEnr } = await getActive();
-  const entry =
-    activeSnap.roster.find(
-      (c) =>
-        c.realmSlug.toLowerCase() === realmKey &&
-        c.name.toLowerCase() === nameKey,
-    ) ??
-    activeEnr.enrichedRoster.find(
-      (c) =>
-        c.realmSlug.toLowerCase() === realmKey &&
-        c.name.toLowerCase() === nameKey,
-    );
-  const points = entry?.achievementPoints;
-  const key = achSummaryCacheKey(realmSlug, name);
+  const key = achSummaryCacheKey(realmKey, nameKey);
+  const [profile, cached] = await Promise.all([
+    getCharacterProfileStamp(realmKey, nameKey),
+    loadAchSummaryCache<AchievementSummary>([key]),
+  ]);
+  const hit = cached.get(key);
+  if (hit && (!profile || isAchCacheFresh(hit, profile))) return hit.summary;
 
-  // Reuse the cached summary when achievement points are unchanged — no new
-  // achievement means the totals/recent/categories can't have changed.
-  if (points != null) {
-    const cached = await loadAchSummaryCache<AchievementSummary>([key]);
-    const hit = cached.get(key);
-    if (hit && hit.points === points) return hit.summary;
-  }
-
-  const summary = await getCharacterAchievements(realmSlug, name);
-  // Only cache real results against a known points value (never cache a
-  // transient BNet null, else the tab would freeze empty for the TTL).
-  if (summary && points != null) {
+  const summary = await getCharacterAchievements(
+    realmKey,
+    nameKey,
+    profile?.stamp,
+  );
+  // Only cache real results against a known stamp (never cache a transient
+  // BNet null, else the tab would freeze empty for the TTL).
+  if (summary && profile) {
     await saveAchSummaryCache<AchievementSummary>([
-      { key, value: { points, summary } },
+      { key, value: { stamp: profile.stamp, cachedAt: Date.now(), summary } },
     ]);
   }
-  return summary;
+  return summary ?? hit?.summary ?? null;
 }
 
 export const getCharacterDetail = cache(_getCharacterDetailCached);
